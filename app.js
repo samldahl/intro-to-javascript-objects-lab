@@ -16,6 +16,8 @@ const game = {
     { name: "pokeball", quantity: 8 },
     { name: "rare candy", quantity: 99 },
   ],
+}
+
   /*
 Exercise 3
 1. Add a new property to the `game` object. Let's call it "difficulty".
@@ -23,11 +25,8 @@ Exercise 3
 
 
 Solve Exercise 3 here:
-*/
-  difficulty: 'Hard',
-
-  
-}
+*/  
+ game.difficulty = 'Hard',
 
 console.dir(pokemon, { maxArrayLength: null })
 console.log(game)
@@ -72,7 +71,7 @@ Solve Exercise 6 here:
 */
 
 game.gyms.forEach(gym => {
-    if (gym.difficulty >= 3) {
+    if (gym.difficulty < 3) {
         console.log(`${gym.location}  is less than 3`)
         gym.completed = true;
         console.log(`${gym.location}  ${gym.completed}`)
@@ -128,8 +127,9 @@ Exercise 9
 Solve Exercise 9 here:
 */
 pokemon.forEach(pokemon => {
-    if (pokemon.starter === true)
-    console.log("Starter:", pokemon.name);
+    if (pokemon.starter === true) {
+      console.log("Starter:", pokemon.name);
+    }
 });
 
 /*
@@ -166,9 +166,8 @@ Solve Exercise 11 here:
 
 game.catchPokemon = function(pokemonObj) {
     this.party.push(pokemonObj);
-    this.items.pokeballs =- 1;
-    console.log(game.party);
-console.log(this.items.pokeballs);
+    const pokeball = this.items.find((item) => item.name === 'pokeball');
+    pokeball.quantity -= 1;
 }
 
 game.catchPokemon(pokemon[13]);
